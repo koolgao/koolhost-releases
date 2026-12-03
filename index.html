@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KoolHost Server Manager — Gestiona tus servidores de juegos en segundos</title>
+  <meta name="description" content="Crea, configura y administra servidores de DayZ, ARK, Satisfactory, Soulmask, Minecraft, Rust, Palworld y 32+ juegos con túneles sin abrir puertos, mods de Workshop y backups automáticos." />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <style>
+    :root { --bg:#060a12; --card:#0d1422; --border:#1c2940; --cyan:#22d3ee; --emerald:#10b981; --text:#e2e8f0; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at 50% -10%, #0b2438 0%, var(--bg) 50%); color:var(--text); font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.5; }
+    a { text-decoration:none; color:inherit; }
+    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); background:#060a12cc; border-bottom:1px solid var(--border); }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:68px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:16px; color:#fff; }
+    .brand img { width:38px; height:38px; border-radius:10px; border:1px solid #22d3ee66; box-shadow:0 0 18px #22d3ee33; }
+    .nav-links { display:flex; align-items:center; gap:20px; font-size:13px; color:var(--muted); }
+    .nav-links a:hover { color:#fff; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:10px; font-weight:700; font-size:13px; transition:all .18s; cursor:pointer; border:none; }
+    .btn-primary { background:linear-gradient(135deg,#06b6d4,#10b981); color:#041016; box-shadow:0 8px 28px #06b6d433; }
+    .btn-primary:hover { transform:translateY(-1px); filter:brightness(1.08); }
+    .btn-discord { background:#5865F2; color:#fff; }
+    .btn-discord:hover { background:#4752C4; }
+    .btn-outline { background:var(--card); border:1px solid var(--border); color:#e2e8f0; }
+    .btn-outline:hover { border-color:var(--cyan); color:#fff; }
+    .hero { text-align:center; padding:78px 0 48px; }
+    .pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:99px; border:1px solid #22d3ee44; background:#06b6d415; color:#67e8f9; font-size:12px; font-weight:600; margin-bottom:20px; }
+    h1 { font-size:clamp(34px,5vw,56px); line-height:1.08; margin:0 auto 18px; max-width:860px; color:#fff; letter-spacing:-0.02em; }
+    h1 span { background:linear-gradient(90deg,#22d3ee,#34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub { max-width:650px; margin:0 auto 30px; color:var(--muted); font-size:16px; }
+    .cta { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:16px; }
+    .note { font-size:12px; color:#64748b; }
+    .preview-wrap { margin:44px auto 0; border-radius:18px; border:1px solid #22d3ee33; overflow:hidden; box-shadow:0 24px 80px #000000aa, 0 0 60px #06b6d41a; background:#0a0f18; }
+    .preview-wrap img { width:100%; display:block; }
+    section { padding:64px 0; }
+    .sec-title { text-align:center; font-size:30px; color:#fff; margin:0 0 10px; }
+    .sec-sub { text-align:center; color:var(--muted); font-size:14px; margin:0 auto 38px; max-width:580px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; }
+    .card h3 { margin:0 0 8px; font-size:16px; color:#fff; }
+    .card p { margin:0; font-size:13px; color:var(--muted); }
+    .icon-box { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:#06b6d41a; border:1px solid #22d3ee33; color:#22d3ee; font-size:18px; margin-bottom:14px; }
+    .toggle-wrap { display:flex; justify-content:center; margin-bottom:28px; }
+    .toggle { display:inline-flex; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:4px; gap:4px; }
+    .toggle button { padding:8px 18px; border-radius:8px; border:none; background:transparent; color:var(--muted); font-weight:700; font-size:13px; cursor:pointer; }
+    .toggle button.active { background:#06b6d4; color:#041016; }
+    .price-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .price-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; }
+    .price-card.featured { border-color:#22d3ee88; box-shadow:0 0 40px #06b6d41c; }
+    .price { font-size:34px; font-weight:800; color:#fff; margin:8px 0 4px; }
+    .price small { font-size:13px; color:var(--muted); font-weight:500; }
+    .save { color:#34d399; font-size:12px; font-weight:700; min-height:18px; }
+    .list { list-style:none; padding:0; margin:16px 0 22px; border-top:1px solid var(--border); }
+    .list li { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #162033; font-size:13px; color:var(--muted); }
+    .list li strong { color:#fff; }
+    footer { border-top:1px solid var(--border); padding:32px 0; text-align:center; font-size:12px; color:#64748b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="./logo.png" alt="KoolHost Logo" />
+        <span>KoolHost Server Manager</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#funciones">Funciones</a>
+        <a href="#planes">Planes</a>
+        <a href="https://discord.gg/dHhGT55x3T" target="_blank" rel="noreferrer">Discord</a>
+        <a href="https://github.com/koolgao/koolhost-releases/releases/latest/download/KoolHost-Server-Manager-Setup-1.0.0.exe" class="btn btn-primary" style="padding:8px 14px;">Descargar Gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">⚡ v1.0.0 para Windows x64 · Auto-actualizable</div>
+      <h1>Gestiona todos tus <span>servidores de juegos</span> desde una sola app</h1>
+      <p class="sub">
+        Crea servidores de <strong>DayZ, ARK, Satisfactory, Soulmask, Minecraft, Rust, Palworld</strong> y más de 32 juegos en segundos. Con túneles sin abrir puertos, gestor de mods, selector de discos y copias de seguridad en 1 clic.
+      </p>
+      <div class="cta">
+        <a href="https://github.com/koolgao/koolhost-releases/releases/latest/download/KoolHost-Server-Manager-Setup-1.0.0.exe" class="btn btn-primary">
+          ⬇ Descargar Gratis para Windows (.exe)
+        </a>
+        <a href="https://discord.gg/dHhGT55x3T" target="_blank" rel="noreferrer" class="btn btn-discord">
+          💬 Entrar al Discord Oficial
+        </a>
+      </div>
+      <div class="note">Plan Free gratis para siempre (1 servidor) · Pago de planes Pro por PayPal o Bizum</div>
+
+      <div class="preview-wrap">
+        <img src="./preview.png" alt="Captura oficial de KoolHost Server Manager" />
+      </div>
+    </section>
+
+    <section id="funciones">
+      <h2 class="sec-title">Todo lo que necesitas, sin complicaciones</h2>
+      <p class="sec-sub">Diseñado para jugadores y administradores de comunidades que quieren control total sin pelearse con consolas ni routers.</p>
+      <div class="grid-3">
+        <div class="card"><div class="icon-box">🎮</div><h3>32+ Juegos y Selector de Mapas</h3><p>Instalación automática vía SteamCMD o descarga directa con desplegable de mapas para ARK, DayZ, CS2, Conan, Rust, 7DTD y más.</p></div>
+        <div class="card"><div class="icon-box">🌐</div><h3>Red, Firewall y Túneles Públicos</h3><p>Elige tu tarjeta Ethernet o VPN (Radmin/Tailscale), abre puertos en el Firewall en 1 clic o activa túneles Playit.gg sin abrir el router.</p></div>
+        <div class="card"><div class="icon-box">💾</div><h3>Elige el Disco de Instalación</h3><p>Instala servidores en C:\, D:\ o E:\ viendo los GB libres, o importa carpetas de servidores que ya tengas descargados.</p></div>
+        <div class="card"><div class="icon-box">🧩</div><h3>Gestor de Mods Workshop</h3><p>Añade mods por ID o URL de Steam Workshop, sincronízalos y gestiona automáticamente <code>-mod=</code> y claves <code>.bikey</code> en DayZ.</p></div>
+        <div class="card"><div class="icon-box">🛡️</div><h3>Seguridad y Afinidad de CPU</h3><p>Anti fuerza bruta, anti crash-loop, modo streamer, asignación de núcleos de CPU y cierre limpio de procesos Unreal Engine.</p></div>
+        <div class="card"><div class="icon-box">🖥️</div><h3>Multi-Dispositivos y Backups</h3><p>Conecta varios PCs o VPS desde una sola ventana, programa reinicios cron y restaura copias de seguridad <code>.zip</code> en 1 clic.</p></div>
+      </div>
+    </section>
+
+    <section id="planes">
+      <h2 class="sec-title">Planes transparentes y económicos</h2>
+      <p class="sec-sub">Empieza gratis y amplía cuando necesites más servidores. Pago directo y seguro por <strong>PayPal o Bizum</strong> en nuestro Discord.</p>
+
+      <div class="toggle-wrap">
+        <div class="toggle">
+          <button id="btnMonthly" onclick="setBilling('monthly')">Mensual</button>
+          <button id="btnAnnual" class="active" onclick="setBilling('annual')">Anual (-17% · 2 meses gratis)</button>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div>
+            <h3>Free</h3>
+            <div class="price">0 € <small>/ siempre</small></div>
+            <div class="save">Para probar sin tarjeta</div>
+            <ul class="list">
+              <li><span>Servidores</span><strong>1</strong></li>
+              <li><span>Juegos y Mapas</span><strong>32+</strong></li>
+              <li><span>Túneles y Firewall</span><strong>Sí</strong></li>
+              <li><span>Backups manuales</span><strong>Sí</strong></li>
+            </ul>
+          </div>
+          <a href="https://github.com/koolgao/koolhost-releases/releases/latest/download/KoolHost-Server-Manager-Setup-1.0.0.exe" class="btn btn-outline">Descargar Gratis</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>K1 — Starter</h3>
+            <div class="price" id="pK1">3,33 € <small>/mes</small></div>
+            <div class="save" id="sK1">39,90 €/año · 17% descuento</div>
+            <ul class="list">
+              <li><span>Servidores</span><strong>3</strong></li>
+              <li><span>Administradores</span><strong>1</strong></li>
+              <li><span>Backups y Cron</span><strong>∞</strong></li>
+              <li><span>Discord Webhooks</span><strong>Sí</strong></li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/dHhGT55x3T" target="_blank" rel="noreferrer" class="btn btn-primary">Contratar K1 (PayPal / Bizum)</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <h3>K2 — Gamer</h3>
+            <div class="price" id="pK2">6,66 € <small>/mes</small></div>
+            <div class="save" id="sK2">79,90 €/año · 17% descuento</div>
+            <ul class="list">
+              <li><span>Servidores</span><strong>10</strong></li>
+              <li><span>Administradores</span><strong>3</strong></li>
+              <li><span>Backups y Cron</span><strong>∞</strong></li>
+              <li><span>Soporte Discord</span><strong>Prioritario</strong></li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/dHhGT55x3T" target="_blank" rel="noreferrer" class="btn btn-primary">Contratar K2 (PayPal / Bizum)</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>K3 — Pro</h3>
+            <div class="price" id="pK3">9,99 € <small>/mes</small></div>
+            <div class="save" id="sK3">119,90 €/año · 17% descuento</div>
+            <ul class="list">
+              <li><span>Servidores</span><strong>25</strong></li>
+              <li><span>Administradores</span><strong>10</strong></li>
+              <li><span>Backups y Cron</span><strong>∞</strong></li>
+              <li><span>Marca Blanca</span><strong>Sí</strong></li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/dHhGT55x3T" target="_blank" rel="noreferrer" class="btn btn-primary">Contratar K3 (PayPal / Bizum)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 KoolHost Server Manager · <a href="https://discord.gg/dHhGT55x3T" style="color:#22d3ee;">Discord Oficial</a> · <a href="https://github.com/koolgao/koolhost-releases/releases" style="color:#22d3ee;">Descargas</a>
+    </div>
+  </footer>
+
+  <script>
+    function setBilling(mode) {
+      document.getElementById('btnMonthly').classList.toggle('active', mode === 'monthly');
+      document.getElementById('btnAnnual').classList.toggle('active', mode === 'annual');
+      if (mode === 'annual') {
+        document.getElementById('pK1').innerHTML = '3,33 € <small>/mes</small>';
+        document.getElementById('sK1').textContent = '39,90 €/año · 17% descuento';
+        document.getElementById('pK2').innerHTML = '6,66 € <small>/mes</small>';
+        document.getElementById('sK2').textContent = '79,90 €/año · 17% descuento';
+        document.getElementById('pK3').innerHTML = '9,99 € <small>/mes</small>';
+        document.getElementById('sK3').textContent = '119,90 €/año · 17% descuento';
+      } else {
+        document.getElementById('pK1').innerHTML = '3,99 € <small>/mes</small>';
+        document.getElementById('sK1').textContent = 'Facturación mensual · PayPal / Bizum';
+        document.getElementById('pK2').innerHTML = '7,99 € <small>/mes</small>';
+        document.getElementById('sK2').textContent = 'Facturación mensual · PayPal / Bizum';
+        document.getElementById('pK3').innerHTML = '11,99 € <small>/mes</small>';
+        document.getElementById('sK3').textContent = 'Facturación mensual · PayPal / Bizum';
+      }
+    }
+  </script>
+</body>
+</html>
