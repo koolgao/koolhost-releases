@@ -116,7 +116,7 @@
       <div class="toggle-wrap">
         <div class="toggle">
           <button id="btnMonthly" onclick="setBilling('monthly')">Mensual</button>
-          <button id="btnAnnual" class="active" onclick="setBilling('annual')">Anual (-17% · 2 meses gratis)</button>
+          <button id="btnAnnual" class="active" onclick="setBilling('annual')">Anual (-15% de descuento)</button>
         </div>
       </div>
 
@@ -139,8 +139,8 @@
         <div class="price-card">
           <div>
             <h3>K1 — Starter</h3>
-            <div class="price" id="pK1">3,33 € <small>/mes</small></div>
-            <div class="save" id="sK1">39,90 €/año · 17% descuento</div>
+            <div class="price" id="pK1">3,40 € <small>/mes</small></div>
+            <div class="save" id="sK1">40,80 €/año · 15% descuento</div>
             <ul class="list">
               <li><span>Servidores</span><strong>3</strong></li>
               <li><span>Administradores</span><strong>1</strong></li>
@@ -154,8 +154,8 @@
         <div class="price-card featured">
           <div>
             <h3>K2 — Gamer</h3>
-            <div class="price" id="pK2">6,66 € <small>/mes</small></div>
-            <div class="save" id="sK2">79,90 €/año · 17% descuento</div>
+            <div class="price" id="pK2">5,95 € <small>/mes</small></div>
+            <div class="save" id="sK2">71,40 €/año · 15% descuento</div>
             <ul class="list">
               <li><span>Servidores</span><strong>10</strong></li>
               <li><span>Administradores</span><strong>3</strong></li>
@@ -169,8 +169,8 @@
         <div class="price-card">
           <div>
             <h3>K3 — Pro</h3>
-            <div class="price" id="pK3">9,99 € <small>/mes</small></div>
-            <div class="save" id="sK3">119,90 €/año · 17% descuento</div>
+            <div class="price" id="pK3">10,20 € <small>/mes</small></div>
+            <div class="save" id="sK3">122,40 €/año · 15% descuento</div>
             <ul class="list">
               <li><span>Servidores</span><strong>25</strong></li>
               <li><span>Administradores</span><strong>10</strong></li>
@@ -199,18 +199,18 @@
       document.getElementById('btnMonthly').classList.toggle('active', mode === 'monthly');
       document.getElementById('btnAnnual').classList.toggle('active', mode === 'annual');
       if (mode === 'annual') {
-        document.getElementById('pK1').innerHTML = '3,33 € <small>/mes</small>';
-        document.getElementById('sK1').textContent = '39,90 €/año · 17% descuento';
-        document.getElementById('pK2').innerHTML = '6,66 € <small>/mes</small>';
-        document.getElementById('sK2').textContent = '79,90 €/año · 17% descuento';
-        document.getElementById('pK3').innerHTML = '9,99 € <small>/mes</small>';
-        document.getElementById('sK3').textContent = '119,90 €/año · 17% descuento';
+        document.getElementById('pK1').innerHTML = '3,40 € <small>/mes</small>';
+        document.getElementById('sK1').textContent = '40,80 €/año · 15% descuento';
+        document.getElementById('pK2').innerHTML = '5,95 € <small>/mes</small>';
+        document.getElementById('sK2').textContent = '71,40 €/año · 15% descuento';
+        document.getElementById('pK3').innerHTML = '10,20 € <small>/mes</small>';
+        document.getElementById('sK3').textContent = '122,40 €/año · 15% descuento';
       } else {
-        document.getElementById('pK1').innerHTML = '3,99 € <small>/mes</small>';
+        document.getElementById('pK1').innerHTML = '4,00 € <small>/mes</small>';
         document.getElementById('sK1').textContent = 'Facturación mensual · PayPal / Bizum';
-        document.getElementById('pK2').innerHTML = '7,99 € <small>/mes</small>';
+        document.getElementById('pK2').innerHTML = '7,00 € <small>/mes</small>';
         document.getElementById('sK2').textContent = 'Facturación mensual · PayPal / Bizum';
-        document.getElementById('pK3').innerHTML = '11,99 € <small>/mes</small>';
+        document.getElementById('pK3').innerHTML = '12,00 € <small>/mes</small>';
         document.getElementById('sK3').textContent = 'Facturación mensual · PayPal / Bizum';
       }
     }
