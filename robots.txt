@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koolgao.github.io/koolhost-releases/sitemap.xml
